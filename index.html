@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paylaş & Dəyiş | Şəhərdaxili Əşya Mübadiləsi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Üst Menyu (Navbar) -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <div class="logo">
+                <i class="fa-solid fa-recycle"></i>
+                <span>Paylaş<span>Dəyiş</span></span>
+            </div>
+            <nav class="nav-links">
+                <button class="tab-btn active" data-tab="offers">Təklif Olunanlar</button>
+                <button class="tab-btn" data-tab="requests">Ehtiyac Siyahısı</button>
+            </nav>
+            <button id="openModalBtn" class="btn-primary">
+                <i class="fa-solid fa-plus"></i> Yeni Elan
+            </button>
+        </div>
+    </header>
+
+    <!-- Qəhrəman Bölməsi (Hero & Axtarış) -->
+    <section class="hero">
+        <div class="container">
+            <h1>Atma, Paylaş və ya Dəyişdir!</h1>
+            <p>Artıq istifadə etmədiyin əşyaları qonşularınla paylaş, ehtiyacın olanları anonim və ya açıq şəkildə qeyd et.</p>
+            
+            <div class="filter-bar">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Əşya adı axtar (məs: kitab, velosiped)...">
+                </div>
+                <select id="categoryFilter">
+                    <option value="all">Bütün Kateqoriyalar</option>
+                    <option value="Kitab">Kitab</option>
+                    <option value="İdman">İdman ləvazimatı</option>
+                    <option value="Geyim">Geyim</option>
+                    <option value="Texnika">Texnika</option>
+                    <option value="Digər">Digər</option>
+                </select>
+                <select id="typeFilter">
+                    <option value="all">Bütün Növlər</option>
+                    <option value="Pulsuz verilir">Pulsuz verilir</option>
+                    <option value="Dəyişdirilir">Dəyişdirilir</option>
+                    <option value="Ehtiyac var">Ehtiyac var</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Elanlar Siyahısı -->
+    <main class="container main-content">
+        <div class="section-header">
+            <h2 id="sectionTitle">Paylaşılan və Dəyişdirilən Əşyalar</h2>
+            <span id="itemCount" class="badge-count">0 elan</span>
+        </div>
+
+        <div id="itemsGrid" class="items-grid">
+            <!-- Kartlar JavaScript vasitəsilə bura əlavə olunacaq -->
+        </div>
+    </main>
+
+    <!-- Yeni Elan Əlavə Etmə Pəncərəsi (Modal) -->
+    <div id="itemModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Yeni Elan Yerləşdir</h3>
+                <span class="close-btn" id="closeModalBtn">&times;</span>
+            </div>
+            <form id="itemForm">
+                <div class="form-group">
+                    <label>Elan Növü:</label>
+                    <div class="radio-group">
+                        <label class="radio-card">
+                            <input type="radio" name="postCategory" value="offer" checked>
+                            <span>Əşya Paylaşıram / Dəyişirəm</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="postCategory" value="request">
+                            <span>Əşyaya Ehtiyacım Var</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group" id="offerTypeGroup">
+                    <label for="dealType">Təklif forması:</label>
+                    <select id="dealType">
+                        <option value="Pulsuz verilir">Pulsuz verilir (Hədiyyə)</option>
+                        <option value="Dəyişdirilir">Dəyişdirilir (Barter)</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="title">Əşyanın adı *</label>
+                        <input type="text" id="title" required placeholder="Məs: Riyaziyyat test toplusu">
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Kateqoriya *</label>
+                        <select id="category" required>
+                            <option value="Kitab">Kitab</option>
+                            <option value="İdman">İdman ləvazimatı</option>
+                            <option value="Geyim">Geyim</option>
+                            <option value="Texnika">Texnika</option>
+                            <option value="Digər">Digər</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Ətraflı məlumat *</label>
+                    <textarea id="description" rows="3" required placeholder="Əşyanın vəziyyəti və ya nə ilə dəyişmək istədiyiniz barədə qısa qeyd..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="location">Ərazi / Məhəllə *</label>
+                        <input type="text" id="location" required placeholder="Məs: Mərkəz, 28 May və s.">
+                    </div>
+                    <div class="form-group">
+                        <label for="contact">Əlaqə vasitəsi *</label>
+                        <input type="text" id="contact" required placeholder="Telefon və ya Telegram istifadəçi adı">
+                    </div>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="isAnonymous">
+                    <label for="isAnonymous">Anonim olaraq paylaş (Adım gizli qalsın)</label>
+                </div>
+
+                <div class="form-group" id="authorNameGroup">
+                    <label for="authorName">Adınız *</label>
+                    <input type="text" id="authorName" placeholder="Ad və Soyadınız">
+                </div>
+
+                <button type="submit" class="btn-primary btn-block">Elanı Dərc Et</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Əlaqə Məlumatı Pəncərəsi -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content small-modal">
+            <div class="modal-header">
+                <h3>Əlaqə Məlumatı</h3>
+                <span class="close-btn" id="closeContactBtn">&times;</span>
+            </div>
+            <div id="contactDetails" class="contact-details"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
